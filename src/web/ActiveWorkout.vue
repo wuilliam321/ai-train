@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ExercisePhoto from "./ExercisePhoto.vue";
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from "vue";
 import type {
   ActiveWorkoutSession,
@@ -354,7 +355,9 @@ onUnmounted(() => {
     <article v-for="exItem in visualExercises" :key="exItem.exercise.id" class="exercise-card">
       <header class="exercise-header">
         <div>
+          <ExercisePhoto :exercise="availableExercises.find(item => item.id === exItem.exercise.exercise.id)" />
           <h3>{{ exItem.exercise.exercise.name }}</h3>
+          <p v-if="exItem.exercise.notes">{{ exItem.exercise.notes }}</p>
           <span>{{ exItem.exercise.restSeconds }} s de descanso</span>
         </div>
         <div class="inline-actions">

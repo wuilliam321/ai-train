@@ -24,6 +24,7 @@ export type MuscleGroup =
 export type ExerciseStatus = "active" | "archived";
 
 export interface Exercise {
+  readonly photo?: string;
   readonly id: ExerciseId;
   readonly name: string;
   readonly primaryMuscles: readonly MuscleGroup[];

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ExercisePhoto from "./ExercisePhoto.vue";
 import { computed, onMounted, ref, watch } from "vue";
 import type { ActiveWorkoutSession, Exercise, ISODateTime, Program, ProgramCycleSession, ProgramProgress, ProgramSessionId, Routine, RoutineId, RoutineVariantId, TrainingOrchestrator, WorkoutSummary } from "../core";
 
@@ -44,7 +45,8 @@ const selectedVariant = computed(() => {
 });
 
 const selectedExercises = computed(() => selectedVariant.value?.exercises.map((entry) => ({
-  name: exercises.value.find((exercise) => exercise.id === entry.exerciseId)?.name ?? entry.exerciseId,
+  definition: exercises.value.find((exercise) => exercise.id === entry.exerciseId),
+  id: entry.exerciseId,
   sets: entry.sets.length,
 })) ?? []);
 
@@ -280,7 +282,7 @@ watch(() => props.workout?.id, () => { selectedWeek.value = null; void load(); }
                 <button type="button" class="secondary-action" :aria-expanded="selectedSessionId === session.id" :aria-controls="`session-${session.id}`" @click="selectSession(session)">{{ selectedSessionId === session.id ? 'Ocultar' : 'Ver ejercicios' }}</button>
                 <section v-if="selectedSessionId === session.id" :id="`session-${session.id}`" aria-label="Contenido de la sesión">
                   <ul v-if="selectedVariant" class="history-sets">
-                    <li v-for="(exercise, index) in selectedExercises" :key="index"><span>{{ exercise.sets }} series</span><strong>{{ exercise.name }}</strong></li>
+                    <li v-for="(exercise, index) in selectedExercises" :key="index"><ExercisePhoto :exercise="exercise.definition" /><span>{{ exercise.sets }} series</span><strong>{{ exercise.definition?.name ?? exercise.id }}</strong></li>
                   </ul>
                   <p v-else class="empty-state">Rutina no disponible.</p>
                   <div class="inline-actions">
